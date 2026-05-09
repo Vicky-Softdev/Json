@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .box {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        button {
+            margin-right: 10px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>JSON in Javascript (basic example)</h2>
+    <button onclick="convertJSON()">Convert JSON -> JS</button>
+    <button onclick="convert()">Convert JS -> JSON</button>
+    <div id="output" class="box"></div>
+    <script>
+        function convertJSON() {
+            let jsonText = '{"name":"Vicky","age":23,"city":"Chennai"}';
+            let obj = JSON.parse(jsonText);
+
+            document.getElementById("output").innerHTML =
+                `<strong>JSON Converted to JavaScript Object:</strong><br>
+                 Name: ${obj.name}<br>
+                 Age: ${obj.age}<br>
+                 City: ${obj.city}`;
+        }
+
+        function convert() {
+            let person = {
+                name: "Vicky",
+                skill: "JavaScript",
+                experience: "Beginner"
+            };
+
+            let jsonString = JSON.stringify(person, null, 2);
+
+            document.getElementById("output").innerHTML =
+                `<strong>JavaScript Object Converted to JSON:</strong><br><pre>${jsonString}</pre>`;
+        }
+    </script>
+</body>
+</html>
